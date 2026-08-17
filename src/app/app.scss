@@ -107,5 +107,8 @@ $mobile: 768px;
 
   .topbar {
     display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 5;
   }
 }
