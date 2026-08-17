@@ -8,13 +8,42 @@ Angular 20 app for drilling math facts. Currently includes:
 
 Each mode shows the study list first, then quizzes in random order.
 
-## Run
+**Live site:** https://utkarsh-gangwar.github.io/math-drill/
+
+## Run locally
 
 ```bash
+npm install      # install dependencies
 npm start        # dev server at http://localhost:4200
-npm run build    # production bundle
+npm run build    # production bundle (base href /)
 npm test         # unit tests
 ```
+
+## Deployment
+
+The app is deployed to **GitHub Pages** via GitHub Actions.
+
+- **Workflow file:** `.github/workflows/deploy.yml`
+- **Trigger:** every push to `main`
+- **Build command:** `npm run build:ghpages` (sets `--base-href /math-drill/`)
+- **Deploy target:** `dist/math-practice/browser/`
+
+### How it works
+
+1. You push to `main`.
+2. GitHub spins up a runner, clones the repo, runs `npm ci` then `npm run build:ghpages`.
+3. The built files are uploaded as a Pages artifact.
+4. GitHub Pages serves them at https://utkarsh-gangwar.github.io/math-drill/.
+
+### GitHub Pages setup (one-time)
+
+1. Go to **Settings → Pages** in the repo.
+2. Under **Source**, select **GitHub Actions**.
+3. Save. The workflow handles the rest.
+
+### Deep-link / refresh support
+
+GitHub Pages is a static host with no server-side rewrites. A `404.html` in `public/` uses a redirect trick to bounce unrecognised paths back to `index.html` with the route encoded as a query param, which `index.html` then restores via `history.replaceState`. This is the standard SPA approach for GitHub Pages.
 
 ## How it maps to sq.py
 
@@ -53,6 +82,7 @@ The summary adds a score and a list of the ones missed, which the terminal versi
 - `src/app/squares/squares.ts` — squares config (exponent 2)
 - `src/app/cubes/cubes.ts` — cubes config (exponent 3)
 - `src/app/fractions/fractions.ts` — fraction to percentage, fixed deck
+- `.github/workflows/deploy.yml` — CI/CD pipeline for GitHub Pages
 
 ## Adding a practice mode
 
