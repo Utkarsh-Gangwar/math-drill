@@ -1,0 +1,55 @@
+<div class="brand">
+  <span class="brand__mark" aria-hidden="true">Σ</span>
+  <span class="brand__text">Math Practice</span>
+  <button
+    type="button"
+    class="iconbtn"
+    (click)="toggle()"
+    [attr.aria-label]="toggleLabel()"
+    [attr.aria-expanded]="!collapsed()"
+    aria-controls="nav-list"
+  >
+    <span aria-hidden="true">{{ collapsed() ? '»' : '«' }}</span>
+  </button>
+</div>
+
+<nav aria-label="Pages">
+  <ul id="nav-list" class="nav">
+    <li>
+      <a
+        class="nav__link"
+        routerLink="/"
+        routerLinkActive="nav__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        title="Home"
+        (click)="onNavigate()"
+      >
+        <span class="nav__icon" aria-hidden="true">⌂</span>
+        <span class="nav__text">
+          <span class="nav__label">Home</span>
+          <span class="nav__hint">All drills</span>
+        </span>
+      </a>
+    </li>
+
+    @for (item of items; track item.path) {
+      <li>
+        <a
+          class="nav__link"
+          [routerLink]="item.path"
+          routerLinkActive="nav__link--active"
+          [title]="collapsed() ? item.label : item.hint"
+          (click)="onNavigate()"
+        >
+          <span class="nav__icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="nav__text">
+            <span class="nav__label">{{ item.label }}</span>
+            <span class="nav__hint">{{ item.hint }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<p class="nav__note">More drills land here as they're built.</p>

@@ -1,0 +1,111 @@
+$mobile: 768px;
+
+:host {
+  display: block;
+}
+
+.shell {
+  --nav-width: 16rem;
+  --nav-rail: 4.25rem;
+
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  min-height: 100vh;
+  transition: grid-template-columns 160ms ease-out;
+
+  &--collapsed {
+    grid-template-columns: var(--nav-rail) minmax(0, 1fr);
+  }
+
+  &__nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Only used as an overlay dismiss target on small screens. */
+  &__backdrop {
+    display: none;
+    border: 0;
+    padding: 0;
+  }
+}
+
+.topbar {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid #212a3b;
+  background: #101623;
+
+  &__menu {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 1px solid #212a3b;
+    border-radius: 8px;
+    background: transparent;
+    color: #e9edf5;
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #5b9dff;
+      outline-offset: 2px;
+    }
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+}
+
+@media (max-width: $mobile) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__nav {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 20;
+      width: var(--nav-width);
+      transition: transform 160ms ease-out;
+    }
+
+    &--collapsed .shell__nav {
+      transform: translateX(-100%);
+    }
+
+    /* The rail styling is desktop-only, so show full labels in the overlay. */
+    &--collapsed .shell__backdrop {
+      display: none;
+    }
+
+    &__backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(4, 8, 15, 0.6);
+      cursor: pointer;
+    }
+  }
+
+  .topbar {
+    display: flex;
+  }
+}

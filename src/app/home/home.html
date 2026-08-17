@@ -1,0 +1,22 @@
+<section class="card" aria-labelledby="home-heading">
+  <header class="card__head">
+    <h1 id="home-heading">Math Practice</h1>
+    <p class="card__sub">
+      Pick a drill. Each one shows the list to learn first, then quizzes you in random order.
+    </p>
+  </header>
+
+  <nav class="modes" aria-label="Practice modes">
+    @for (item of items; track item.path) {
+      <a class="mode" [routerLink]="'/' + item.path">
+        <span class="mode__icon" aria-hidden="true">{{ item.icon }}</span>
+        <span class="mode__text">
+          <span class="mode__label">{{ item.label }}</span>
+          <span class="mode__hint">{{ item.hint }}</span>
+        </span>
+        <span class="mode__go" aria-hidden="true">›</span>
+      </a>
+    }
+  </nav>
+
+</section>

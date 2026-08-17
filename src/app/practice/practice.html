@@ -1,0 +1,168 @@
+<section class="card" aria-labelledby="practice-heading">
+  <header class="card__head">
+    <h1 id="practice-heading">{{ config().heading }}</h1>
+    <p class="card__sub">{{ config().blurb }}</p>
+  </header>
+
+  @switch (phase()) {
+    @case ('study') {
+      <div class="study">
+        @if (config().range; as settings) {
+          <fieldset class="study__range">
+            <legend>Which numbers do you want to practice?</legend>
+            <div class="study__inputs">
+              <label class="field">
+                <span>From</span>
+                <input
+                  name="from"
+                  type="number"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  [min]="settings.minValue"
+                  [max]="settings.maxValue"
+                  [ngModel]="from()"
+                  (ngModelChange)="from.set($event)"
+                />
+              </label>
+              <label class="field">
+                <span>To</span>
+                <input
+                  name="to"
+                  type="number"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  [min]="settings.minValue"
+                  [max]="settings.maxValue"
+                  [ngModel]="to()"
+                  (ngModelChange)="to.set($event)"
+                />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="study__presets">
+            <span class="study__presets-label">Quick pick</span>
+            @for (preset of settings.presets; track preset.from + '-' + preset.to) {
+              <button
+                type="button"
+                class="chip"
+                [class.chip--on]="isPresetActive(preset)"
+                (click)="applyPreset(preset)"
+              >
+                {{ preset.from }} – {{ preset.to }}
+              </button>
+            }
+          </div>
+        }
+
+        @if (rangeError(); as error) {
+          <p class="hint hint--bad" role="alert">{{ error }}</p>
+        } @else {
+          <p class="hint">{{ studyCards().length }} {{ config().noun }} to learn</p>
+          <ul class="table">
+            @for (card of studyCards(); track card.id) {
+              <li class="table__row">
+                <span class="table__n">{{ card.term }}</span>
+                <span class="table__eq" aria-hidden="true">=</span>
+                <span class="table__sq">{{ card.display }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="!canStart()"
+          (click)="startQuiz()"
+        >
+          Start quiz
+        </button>
+      </div>
+    }
+
+    @case ('round') {
+      <div class="round">
+        <div class="round__meta">
+          <span>{{ answered() }} / {{ total() }}</span>
+          <span class="round__score">{{ correctCount() }} correct</span>
+        </div>
+        <div
+          class="bar"
+          role="progressbar"
+          [attr.aria-valuenow]="progress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="bar__fill" [style.width.%]="progress()"></div>
+        </div>
+
+        <form class="prompt" (ngSubmit)="submit()">
+          <label class="prompt__label" for="answer">{{ current()?.prompt }}</label>
+          <span class="prompt__entry">
+            <input
+              #answerInput
+              id="answer"
+              name="answer"
+              type="number"
+              [attr.step]="config().answerStep ?? 1"
+              [attr.inputmode]="config().answerStep === 'any' ? 'decimal' : 'numeric'"
+              autocomplete="off"
+              class="prompt__input"
+              [ngModel]="answer()"
+              (ngModelChange)="answer.set($event)"
+            />
+            @if (config().answerUnit; as unit) {
+              <span class="prompt__unit" aria-hidden="true">{{ unit }}</span>
+            }
+          </span>
+          <button type="submit" class="btn btn--primary">Check</button>
+        </form>
+
+        @if (lastAttempt(); as last) {
+          <p class="feedback" [class.feedback--bad]="!last.correct" role="status" aria-live="polite">
+            @if (last.correct) {
+              yes
+            } @else {
+              no : {{ last.card.answerDisplay }}
+              @if (last.card.note) {
+                <small>({{ last.card.note }})</small>
+              }
+            }
+          </p>
+        }
+
+        <button type="button" class="btn btn--quiet" (click)="backToStudy()">
+          Back to the list
+        </button>
+      </div>
+    }
+
+    @case ('summary') {
+      <div class="summary">
+        <h2>Round complete</h2>
+        <p class="summary__score">{{ correctCount() }} / {{ total() }} correct</p>
+
+        @if (mistakes().length) {
+          <ul class="summary__misses">
+            @for (miss of mistakes(); track miss.card.id) {
+              <li>
+                <strong>{{ miss.card.term }}</strong> is {{ miss.card.answerDisplay }}
+                <span class="summary__given">you said {{ withUnit(miss.given) }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="summary__clean">No mistakes. Every answer correct.</p>
+        }
+
+        <div class="summary__actions">
+          <button type="button" class="btn btn--primary" (click)="restart()">
+            Reshuffle and go again
+          </button>
+          <button type="button" class="btn" (click)="backToStudy()">Back to the list</button>
+        </div>
+      </div>
+    }
+  }
+</section>

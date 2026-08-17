@@ -1,0 +1,31 @@
+<div class="shell" [class.shell--collapsed]="collapsed()">
+  <app-sidebar class="shell__nav" />
+
+  <!-- Closes the overlay nav on small screens. -->
+  <button
+    type="button"
+    class="shell__backdrop"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="layout.collapse()"
+  ></button>
+
+  <div class="shell__body">
+    <header class="topbar">
+      <button
+        type="button"
+        class="topbar__menu"
+        (click)="layout.toggle()"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="!collapsed()"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+      <span class="topbar__title">Math Practice</span>
+    </header>
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

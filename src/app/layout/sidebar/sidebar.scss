@@ -1,0 +1,153 @@
+:host {
+  --nav-ink: #e9edf5;
+  --nav-muted: #97a3b8;
+  --nav-line: #212a3b;
+  --nav-accent: #5b9dff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem 0.75rem;
+  border-right: 1px solid var(--nav-line);
+  background: #101623;
+  color: var(--nav-ink);
+  overflow: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9px;
+    background: rgba(91, 157, 255, 0.16);
+    color: var(--nav-accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.iconbtn {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--nav-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nav-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--nav-accent);
+    color: var(--nav-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nav-accent);
+    outline-offset: 2px;
+  }
+}
+
+.nav {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.6rem;
+    border-radius: 10px;
+    color: var(--nav-muted);
+    text-decoration: none;
+
+    &:hover {
+      background: #182031;
+      color: var(--nav-ink);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--nav-accent);
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: rgba(91, 157, 255, 0.14);
+      color: var(--nav-ink);
+      box-shadow: inset 2px 0 0 var(--nav-accent);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    width: 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  &__text {
+    display: grid;
+    min-width: 0;
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &__hint {
+    color: var(--nav-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__note {
+    margin: auto 0 0;
+    padding: 0 0.6rem;
+    color: var(--nav-muted);
+    font-size: 0.75rem;
+  }
+}
+
+/* Rail mode: icons only. */
+:host(.collapsed) {
+  .brand {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .brand__text,
+  .nav__text,
+  .nav__note {
+    display: none;
+  }
+
+  .nav__link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
